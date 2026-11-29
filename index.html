@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 10 - Static & Dynamic Cloud Deployment</title>
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+    }
+    .cloud-header {
+      background: linear-gradient(135deg, #0e7490, #0369a1);
+      color: white;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .platform-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .platform-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body class="py-4">
+  <div class="container" style="max-width: 960px;">
+    <!-- Header -->
+    <header class="cloud-header text-center mb-4 shadow">
+      <span class="badge bg-light text-primary mb-2">Experiment 10</span>
+      <h1 class="h3 mb-1">Static & Dynamic Web Deployment Guide</h1>
+      <p class="small mb-0 opacity-90">Architecting Continuous Deployment on Netlify (Static CDN) and Heroku / AWS (Dynamic Application Tier)</p>
+    </header>
+
+    <!-- Comparison & Workflow Grid -->
+    <div class="row g-4 mb-4">
+      <!-- Netlify Section -->
+      <div class="col-md-6">
+        <div class="platform-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="h6 fw-bold text-primary mb-0">Platform A: Netlify (Static CDN Hosting)</h5>
+            <span class="badge bg-primary">JAMstack</span>
+          </div>
+          <p class="small text-secondary mb-3">
+            Netlify provides global Edge CDN distribution for static assets (HTML/CSS/JS) with automatic continuous deployment triggers on Git commit pushes.
+          </p>
+          <ul class="small text-secondary ps-3 mb-3">
+            <li><strong>Config File:</strong> <code>netlify.toml</code> for build commands and headers.</li>
+            <li><strong>Features:</strong> Automated SSL/TLS certificates, atomic deployments, rollback support, and instant cache invalidation.</li>
+            <li><strong>Deployment Command:</strong> <code>netlify deploy --prod --dir=.</code></li>
+          </ul>
+          <div class="alert alert-light border small py-2 mb-0">
+            <span class="status-indicator"></span><strong>Target Pipeline:</strong> Static Landing & SPA Frontends
+          </div>
+        </div>
+      </div>
+
+      <!-- Heroku / AWS Section -->
+      <div class="col-md-6">
+        <div class="platform-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="h6 fw-bold text-success mb-0">Platform B: Heroku / AWS (Dynamic Tier)</h5>
+            <span class="badge bg-success">PaaS / IaaS</span>
+          </div>
+          <p class="small text-secondary mb-3">
+            Heroku Dynos or AWS EC2/App Runner host server runtime environments (Node.js/Express) managing runtime states, live database connections, and background workers.
+          </p>
+          <ul class="small text-secondary ps-3 mb-3">
+            <li><strong>Config File:</strong> <code>Procfile</code> defining process execution (<code>web: node server.js</code>).</li>
+            <li><strong>Environment:</strong> Port binding via <code>process.env.PORT</code>, managed addons, and horizontal auto-scaling.</li>
+            <li><strong>Deployment Command:</strong> <code>git push heroku main</code></li>
+          </ul>
+          <div class="alert alert-light border small py-2 mb-0">
+            <span class="status-indicator"></span><strong>Target Pipeline:</strong> Dynamic REST APIs & Node Services
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Health Checker -->
+    <div class="platform-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="h6 fw-bold mb-0 text-dark">Simulated Cloud Deployment Health Monitor</h5>
+        <button class="btn btn-outline-primary btn-sm py-0" onclick="checkHealth()">Ping Service Health</button>
+      </div>
+      <div class="row g-3 small">
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded text-center">
+            <div class="text-muted">Netlify Edge Status</div>
+            <strong class="text-success" id="netlifyStatus">● Active (200 OK)</strong>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded text-center">
+            <div class="text-muted">Heroku / AWS Dyno</div>
+            <strong class="text-success" id="dynoStatus">● Running (node server.js)</strong>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded text-center">
+            <div class="text-muted">Response Latency</div>
+            <strong class="text-primary" id="latencyDisplay">18 ms</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-secondary small">
+      <p>&copy; 2026 Sajal Mishra &bull; B.Tech CSE (Data Science) &bull; JSS University, Noida</p>
+    </footer>
+  </div>
+
+  <script>
+    function checkHealth() {
+      const lat = Math.floor(Math.random() * 20) + 12;
+      document.getElementById('latencyDisplay').innerText = `${lat} ms`;
+      document.getElementById('netlifyStatus').innerText = "● Operational (Global CDN)";
+      document.getElementById('dynoStatus').innerText = `● Verified (${new Date().toLocaleTimeString()})`;
+    }
+  </script>
+</body>
+</html>

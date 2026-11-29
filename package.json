@@ -1,0 +1,13 @@
+{
+  "name": "cloud-deployment-demo",
+  "version": "1.0.0",
+  "description": "Experiment 10 - Deploying static site on Netlify and dynamic site on Heroku/AWS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}
